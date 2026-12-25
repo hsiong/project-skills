@@ -1,3 +1,8 @@
+---
+name: git-ops-issue
+description: Draft deduplicated GitHub issues from Git changes and submit them when explicitly asked. Internal sub-skill of git-ops.
+---
+
 # Issue Generator
 
 Draft and optionally submit English GitHub issues based on Git-tracked changes.
@@ -33,7 +38,7 @@ Draft and optionally submit English GitHub issues based on Git-tracked changes.
    - Issue drafts are strictly local output files and must not be staged or committed to Git.
 
 5. **Submit Issues (Conditional)**:
-   - Only when explicitly instructed to submit, invoke `bash scripts/submit_issues.sh [owner/repo] [issue_dir]`.
+   - Only when explicitly instructed to submit, invoke `bash git-ops-issue/scripts/submit_issues.sh [owner/repo] [issue_dir]`.
    - Halt with an informative message if GitHub Token or remote repository is missing.
 
 ## Output Requirements
