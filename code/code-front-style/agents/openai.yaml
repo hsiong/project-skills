@@ -1,0 +1,7 @@
+interface:
+  display_name: "前端通用代码规范"
+  short_description: "适用于所有前端代码的通用规范"
+  default_prompt: "Use $code-front-style to generate or revise frontend code with project-consistent structure, styling, and minimal change."
+
+policy:
+  allow_implicit_invocation: true
