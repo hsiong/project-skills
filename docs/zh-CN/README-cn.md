@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License: Apache 2.0"></a>
-  <img src="https://img.shields.io/badge/Skills-9%20个生产就绪技能-success.svg" alt="Skills: 9 个生产就绪技能">
+  <img src="https://img.shields.io/badge/Skills-10%20个生产就绪技能-success.svg" alt="Skills: 10 个生产就绪技能">
   <img src="https://img.shields.io/badge/Runtimes-Codex%20%7C%20Gemini%20CLI%20%7C%20Claude%20CLI%20%7C%20Antigravity-blueviolet.svg" alt="运行环境: Codex | Gemini CLI | Claude CLI | Antigravity">
   <img src="https://img.shields.io/badge/Standard-Agents%20Skill%20Spec-informational.svg" alt="Agents 技能规范">
 </p>
@@ -63,15 +63,14 @@ flowchart TD
 
 ## 📦 技能全集清单
 
-本仓库目前包含 **9 个生产级技能**，涵盖版本控制、多语言工程规范与提效工具三大类：
+本仓库目前包含 **10 个生产级技能**，涵盖版本控制、多语言工程规范与提效工具三大类：
 
 ### 1. Git 与版本控制自动化
 
 | 技能名称 | 核心唤醒词 / 触发场景 | 核心功能与价值 | 关键安全卡点与边界约束 |
 | :--- | :--- | :--- | :--- |
 | [`git-commit`](../../git-commit/SKILL.md) | `commit`、`提交`、`milestone`、`milestone tag`、`中文 commit`、`English commit` | 自动识别当前 Git 改动，支持交互式选择提交语言（默认英文/可选中文/自定义），按业务内聚度安全拆分生成常规提交信息，并支持打 milestone 标签与生成 Release Notes。 | 拦截 `TODO` 与敏感信息；常规提交不直接 push；忽略未跟踪文件；严禁全量盲目暂存。 |
-| [`issue-commit`](../../issue-commit/SKILL.md) | `issue commit: #<id> ...`（例如：`issue commit: #25 修复空指针`） | 将已跟踪改动映射到对应 Issue，直接推送到远程 `fix/<issue_code>` 并生成 PR 链接。 | **本地不建任何分支**；通过 `git reset --soft HEAD~1` 回滚本地提交；不污染未跟踪文件。 |
-| [`issue-github-generator`](../../issue-github-generator/SKILL.md) | `生成 issue`、`根据这次改动提 issue`、`按功能拆 issue` | 分析本地 Git 改动，联网在 GitHub 上检索查重，按单一职责拆分并生成标准英文 Issue 草稿。 | 只读分析 Git 已知改动；不修改业务代码；不自动执行本地 commit 或 push。 |
+| [`git-ops`](../../git-ops/SKILL.md) | `生成 issue`、`issue commit: #25 修复空指针`、`提 pr`、`发布 release` | 通过子 skill 处理 GitHub 操作：起草和提交 Issue、按 Issue 推送远程分支、起草 PR、发布带下载文件的 Release。 | 只有明确要求才会公开发布；Token 只放在不进 Git 的 `git-ops/.env`，从不显示；按 Issue 推送时本地不留分支。 |
 
 ### 2. 软件工程规范与代码风格
 
@@ -82,15 +81,16 @@ flowchart TD
 | [`code-backend-java-style`](../../code/code-backend-java-style/SKILL.md) | Java 后端代码生成、补全、修改或评审 | 规范 Spring Boot 架构分层：Controller 使用 `@Operation`，统一 `Result` 封装，DTO 强制分包解耦。 | Controller 只做调度校验，业务全在 Service；严禁 DTO 内部类；禁止危险全量 update 覆写。 |
 | [`code-backend-java-feign-style`](../../code/code-backend-java-feign-style/SKILL.md) | `接一个 Feign 接口`、`补 decoder`、`补 interceptor` | 规范 Java 项目基于 OpenFeign 的外部接口对接，标准化 DTO、编解码器与拦截器链路。 | 最小化链路补齐；严格对齐项目已有 Feign 规范；避免大范围改造上游调用链路。 |
 | [`code-backend-python-style`](../../code/code-backend-python-style/SKILL.md) | Python 代码编写、重构或评审 | 生成符合 PEP 8 与现代 Python 规范的高内聚代码，强调类型注解、结构化日志与最小改动。 | 严格保持最小必要修改原则；避免滥用元编程或过度抽象；优先就近直接返回。 |
-| [`code-front-react-style`](../../code/code-front-react-style/SKILL.md) | React 组件开发、改页面、补 hook、修交互 | 规范现代 React/Preact/Tailwind 开发，保证组件单一职责、生命周期清晰与严格的布局保真。 | 绝不破坏既有 UI 布局与样式层级；避免引入重型无用依赖；确保最小 Diff 交付。 |
+| [`code-front-style`](../../code/code-front-style/SKILL.md) | 前端页面、HTML/CSS/JavaScript、样式、界面交互 | 前端通用基础规范：视觉参考还原、样式、无障碍、表单、动效、性能与验证；仅在设计或打磨任务时加载设计指引。 | 保持既有布局；避免不必要的 CSS 覆盖；严禁无关重构。 |
+| [`code-front-react-style`](../../code/code-front-react-style/SKILL.md) | React 组件、JSX、hooks、signals | 在 `code-front-style` 基础上，补充 React 的组件、hooks、状态与副作用规则。 | 必须同时满足 `code-front-style`；最小 Diff，状态生命周期清晰。 |
 
 ### 3. 研发自动化与媒体工具
 
 | 技能名称 | 核心唤醒词 / 触发场景 | 核心功能与价值 | 关键安全卡点与边界约束 |
 | :--- | :--- | :--- | :--- |
-| [`tool`](../../tool/SKILL.md) | `调用工具-日报`、`调用工具-HTML转JPG`、`调用工具-项目指南`、`调用工具-优化README`、`调用工具-归档prompt` | 一个工具 skill，根据具体需求选择内置能力。 | 按需读取对应能力说明，保护 Token 上下文，执行静默磁盘提示词记录与自动归档。 |
+| [`tool`](../../tool/SKILL.md) | `调用工具-日报`、`调用工具-HTML转JPG`、`调用工具-项目指南`、`调用工具-优化README`、`调用工具-归档prompt`；软件推荐把关另由 `推荐个软件`、`用什么工具`、`帮我装` 及任何会提到新软件的回答触发 | 一个工具 skill，根据具体需求选择内置能力。 | 按需读取对应能力说明，保护 Token 上下文，执行静默磁盘提示词记录与自动归档；不推荐有对应未修复问题的软件。 |
 
-先由“调用工具”唤醒 `tool`，再根据后续需求选择能力；连字符、空格或冒号均可分隔。
+先由“调用工具”唤醒 `tool`，再根据后续需求选择能力；连字符、空格或冒号均可分隔。软件推荐把关例外：推荐或安装新软件前会自动执行。
 
 | 内置能力 | 调用示例 | 能力说明 |
 | :--- | :--- | :--- |
@@ -98,6 +98,7 @@ flowchart TD
 | HTML 转 JPG | `调用工具-HTML转JPG` | [将本地 HTML 渲染为高清 JPG](../../tool/references/html-to-jpg.md) |
 | 项目指南 | `调用工具-详细说明本项目所有功能和配置` | [完整说明功能、配置和从零运行步骤](../../tool/references/project-guide.md) |
 | README 优化 | `调用工具-优化README` | [基于真实证据编写中英双语 README](../../tool/references/readme-optimizer.md) |
+| 软件推荐把关 | `推荐个软件` | [推荐或安装软件前核查已知故障与适用性](../../tool/references/software-recommendation.md) |
 
 ---
 
@@ -120,7 +121,7 @@ Agent:
 4. 执行结果: 成功创建 2 次独立提交，0 未经审查的文件被误提。
 ```
 
-### 示例 2：零本地分支 Issue 直推 (`issue-commit`)
+### 示例 2：零本地分支 Issue 直推 (`git-ops`)
 
 ```text
 用户: "issue commit: #42 修复订单计算精度丢失问题"
