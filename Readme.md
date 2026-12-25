@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License: Apache 2.0"></a>
-  <img src="https://img.shields.io/badge/Skills-9%20Production%20Ready-success.svg" alt="Skills: 9 Production Ready">
+  <img src="https://img.shields.io/badge/Skills-10%20Production%20Ready-success.svg" alt="Skills: 10 Production Ready">
   <img src="https://img.shields.io/badge/Runtimes-Codex%20%7C%20Gemini%20CLI%20%7C%20Claude%20CLI%20%7C%20Antigravity-blueviolet.svg" alt="Runtimes: Codex | Gemini CLI | Claude CLI | Antigravity">
   <img src="https://img.shields.io/badge/Standard-Agents%20Skill%20Spec-informational.svg" alt="Agents Skill Spec">
 </p>
@@ -63,15 +63,14 @@ flowchart TD
 
 ## 📦 Skill Catalog
 
-The repository currently includes **9 production-ready skills** across three core domains:
+The repository currently includes **10 production-ready skills** across three core domains:
 
 ### 1. Git & Version Control Automation
 
 | Skill | Primary Triggers | Description & Core Value | Key Guardrails & Boundaries |
 | :--- | :--- | :--- | :--- |
 | [`git-commit`](git-commit/SKILL.md) | `commit`, `提交`, `milestone`, `milestone tag`, `中文 commit`, `English commit` | Safely groups and generates conventional commits with interactive language selection (English default, Chinese, or custom), plus milestone Git tagging and release notes. | Blocks on `TODO` and leaked secrets; never pushes standard commits; ignores untracked files; splits by business boundary. |
-| [`issue-commit`](issue-commit/SKILL.md) | `issue commit: #<id> ...` (e.g., `issue commit: #25 fix null pointer`) | Pushes mapped changes directly to remote `fix/<issue_code>` branch and generates a GitHub PR link. | **Zero local branches**; rolls back local commit with `git reset --soft HEAD~1`; never touches untracked files. |
-| [`issue-github-generator`](issue-github-generator/SKILL.md) | `生成 issue`, `根据这次改动提 issue`, `按功能拆 issue` | Inspects current Git diffs, deduplicates against remote GitHub issues, and drafts structured English issues. | Read-only diff inspection; splits by single responsibility; does not commit or alter source code. |
+| [`git-ops`](git-ops/SKILL.md) | `生成 issue`, `issue commit: #25 fix null pointer`, `提 pr`, `发布 release` | Handles GitHub operations through sub-skills: issue drafts and submission, issue-linked remote pushes, pull request drafts, and releases with downloadable files. | Publishes only when asked; the token stays in the git-ignored `git-ops/.env` and is never displayed; issue pushes leave no local branch. |
 
 ### 2. Engineering Standards & Code Styles
 
@@ -82,15 +81,16 @@ The repository currently includes **9 production-ready skills** across three cor
 | [`code-backend-java-style`](code/code-backend-java-style/SKILL.md) | Java backend generation, completion, review | Enforces Spring Boot layering: Controller `@Operation`, unified `Result`, DTO validations, JavaDoc. | Controller only routes; business logic lives in Service; DTOs separated without inner classes; no partial entity updates. |
 | [`code-backend-java-feign-style`](code/code-backend-java-feign-style/SKILL.md) | `接一个 Feign 接口`, `补 decoder`, `补 interceptor` | Standardizes declarative HTTP clients using OpenFeign with matched DTOs, decoders, and error handling. | Minimal integration diff; follows existing project Feign conventions without rewriting upstream clients. |
 | [`code-backend-python-style`](code/code-backend-python-style/SKILL.md) | Python code creation, refactoring, review | Generates idiomatic Python code with type hints, structured logging, and clean modular boundaries. | Produces minimal necessary changes; avoids unnecessary abstractions and framework bloat. |
-| [`code-front-react-style`](code/code-front-react-style/SKILL.md) | React components, hooks, signals, UI fixes | Enforces modern React/Tailwind best practices, component modularity, and strict layout preservation. | Preserves existing layout; avoids unnecessary CSS overrides; minimal diffs with clear state lifecycles. |
+| [`code-front-style`](code/code-front-style/SKILL.md) | Frontend pages, HTML/CSS/JavaScript, styling, UI interactions | Shared frontend foundations: visual reference fidelity, styling, accessibility, forms, motion, performance, verification; design guidance loaded only for design or polish work. | Preserves existing layout; avoids unnecessary CSS overrides; forbids unrelated refactoring. |
+| [`code-front-react-style`](code/code-front-react-style/SKILL.md) | React components, JSX, hooks, signals | Adds React rules for components, hooks, state, and side effects on top of `code-front-style`. | Must satisfy `code-front-style`; minimal diffs with clear state lifecycles. |
 
 ### 3. Developer Tooling & Media Automation
 
 | Skill | Primary Triggers | Description & Core Value | Key Guardrails & Boundaries |
 | :--- | :--- | :--- | :--- |
-| [`tool`](tool/SKILL.md) | `调用工具-日报`, `调用工具-HTML转JPG`, `调用工具-项目指南`, `调用工具-优化README`, `调用工具-归档prompt` | One tool skill that selects among built-in capabilities based on the request. | Loads capability instructions on demand, preserves token context, and enforces silent on-disk prompt recording. |
+| [`tool`](tool/SKILL.md) | `调用工具-日报`, `调用工具-HTML转JPG`, `调用工具-项目指南`, `调用工具-优化README`, `调用工具-归档prompt`; software vetting also on `推荐个软件`, `用什么工具`, `帮我装`, or any reply that names a new tool | One tool skill that selects among built-in capabilities based on the request. | Loads capability instructions on demand, preserves token context, and enforces silent on-disk prompt recording; rejects software with unfixed bugs matching the user's scenario. |
 
-`调用工具` activates `tool`; the following request selects the capability. A hyphen, space, or colon may separate them.
+`调用工具` activates `tool`; the following request selects the capability. A hyphen, space, or colon may separate them. Software vetting is the exception: it runs automatically before any new software is recommended or installed.
 
 | Built-in capability | Invocation example | Instructions |
 | :--- | :--- | :--- |
@@ -98,6 +98,7 @@ The repository currently includes **9 production-ready skills** across three cor
 | HTML to JPG | `调用工具-HTML转JPG` | [High-quality JPG rendering of local HTML](tool/references/html-to-jpg.md) |
 | Project guide | `调用工具-详细说明本项目所有功能和配置` | [Complete features, configuration, and setup from scratch](tool/references/project-guide.md) |
 | README optimization | `调用工具-优化README` | [Evidence-led English and Chinese READMEs](tool/references/readme-optimizer.md) |
+| Software vetting | `推荐个软件` | [Known-issue and fit checks before recommending or installing software](tool/references/software-recommendation.md) |
 
 ---
 
@@ -120,7 +121,7 @@ Agent:
 4. Summary: 2 commits created, 0 unreviewed files pushed.
 ```
 
-### Example 2: Zero-Local-Branch Issue Delivery (`issue-commit`)
+### Example 2: Zero-Local-Branch Issue Delivery (`git-ops`)
 
 ```text
 User: "issue commit: #42 fix order calculation precision bug"
