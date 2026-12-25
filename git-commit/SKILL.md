@@ -21,11 +21,11 @@ Create focused conventional commits from the repository's Git-known changes, and
 
 ## Scope
 
-- Perform commit and milestone tagging operations only. Do not edit code, reformat files, or fix unrelated problems.
+- Perform commit and milestone tagging operations only. Do not edit code, reformat files, or fix unrelated problems, except for front-end renames the user approves under Front-End Naming Check.
 - Inspect only tracked changes, staged additions, and staged deletions. Ignore untracked files without reading their contents.
 - Read `.gitignore`, but do not access or commit ignored content.
 - Exclude `*/application.yml`, `*/application-*.yml`, `*/.fastRequest/*`, `*/.mvn/*`, `*/.idea/*`, `*/.antigravity/*`, `*/.vscode/*`, `*/.git/*`, `config/.env.*` (except `.env.example`), and `*/.DS_Store`.
-- Never run `git push` for standard commits; use the issue-specific commit workflow instead when an issue number and remote branch are part of the request.
+- Never run `git push` for standard commits; use the `git-ops` skill instead when an issue number and remote branch are part of the request.
 
 ## Safety Gates
 
@@ -34,6 +34,15 @@ Before staging or committing, inspect the final content of every candidate file.
 - If candidate code contains `TODO` in any letter case, stop and report each file and line number.
 - If content appears to contain a real secret, credential, private key, cookie, session value, database or cloud credential, personal contact or identity data, financial data, precise location, health or biometric data, private image URL, or non-public internal address or dataset, stop and report only the masked location and data type.
 - Explicit placeholders, redacted examples, and fictional test data are allowed.
+
+### Front-End Naming Check
+
+When candidate files include front-end code, check whether users can see internal technical names: AI models, algorithms, engines, model vendors, or model versions (for example `CosyVoice`, `Qwen3-TTS`, `GPT-4`, `MossFormer2`).
+
+- Check user-visible places only: page titles, labels, buttons, options, placeholders, messages, `alt` and `aria-label` text, URL parameters, and download file names.
+- Ignore code comments, internal identifiers, API paths, back-end configuration, developer documentation, and third-party license or attribution notices.
+- If any are found, stop before staging. List each file, line number, and current text, suggest a name that describes the effect the user gets (for example `原声还原` instead of a model name), and ask whether to change it.
+- If the user agrees, change only the approved names, keep functionality and API values unchanged, then rerun the safety gates. If the user declines, commit as is and do not ask again about the same names in this commit request.
 
 Do not stage anything until all gates pass. Stage only the approved Git-known pathspecs; never allow a repository-wide add to capture an untracked or excluded file.
 
