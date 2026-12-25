@@ -1,3 +1,8 @@
+---
+name: git-ops-pr
+description: Draft pull request descriptions from branch changes and repository templates. Internal sub-skill of git-ops.
+---
+
 # PR Generator
 
 Generate Pull Request (PR) descriptions based on Git branch diffs and repository PR templates.
