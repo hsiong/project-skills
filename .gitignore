@@ -4,3 +4,8 @@
 .env
 **/.env
 !**/.env.example
+
+# Skills that Claude syncs from the account
+/synced/
+docs/prompt.md
+docs/prompt.old.md
