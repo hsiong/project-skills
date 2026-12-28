@@ -7,6 +7,8 @@ Turn a repository's real product experience into a README that helps a new visit
 ### 1. Establish the facts
 
 - Read the current README, manifests, release metadata, user-facing entry points, CLI help, examples, tests, docs, and runnable demos. Inspect deeper implementation only to verify externally meaningful claims.
+- Before writing or editing a README, identify the project's relevant jurisdictions, audience, and deployment or distribution scenarios. Search official legislative, regulatory, or court sources for current laws and regulations relevant to the project and the requested content. Check the effective version, applicable articles, and who or what they cover. For a targeted edit, focus the research on the affected content.
+- Include the legal findings readers need to use the project responsibly. Cite official sources and article numbers near the relevant claims. Distinguish project usage guidance from legal duties, and user obligations from operator obligations. If jurisdiction or applicability is uncertain, qualify the claim or say what could not be verified. Base warranty and liability language on the applicable license and law, and preserve statutory rights.
 - Check whether the repository already contains a license file (such as `LICENSE`, `LICENSE.md`, or `LICENSE.txt`). If missing, copy `resources/LICENSE` from this skill to the repository root as `LICENSE`. Preserve any existing applicable license, security, attribution, compatibility, and contribution information.
 - Identify the primary audience, their first desired outcome, the shortest successful path, the project's maturity, and its strongest defensible proof.
 - Build a private evidence map from each proposed claim to code, tests, docs, a reproducible run, or measured data. Remove unsupported superlatives and invented use cases.
@@ -50,6 +52,7 @@ Use the repository's audience language. Keep commands copyable, examples concret
 - Put `English | [简体中文](docs/zh-CN/README-cn.md)` near the top of the English edition and `[English](../../README.md) | 简体中文` in the corresponding position of the Chinese edition.
 - Keep their section order, claims, commands, warnings, status labels, and visuals equivalent. Translate reader-facing prose, alt text, and captions naturally; preserve code, identifiers, filenames, environment variables, package names, and URLs.
 - Resolve every local link, image, recording, and anchor from each file's location. Update both editions whenever the narrative or evidence changes.
+- Check that each legal citation supports the claim and that the editions state the same jurisdiction, obligations, and limits.
 - Run the documented quick start or the smallest safe validation that verifies it. Render both files and check their paths, code fences, dark/light presentation where relevant, and GitHub-compatible markup.
 - Play every recording from the committed or hosted target, verify that it shows only the intended flow, and confirm that its poster or static fallback communicates the same outcome without motion.
 - Review the rendered reading order and `git diff`. Remove duplicated claims, decorative clutter, stale instructions, and sections that delay the first useful action.
