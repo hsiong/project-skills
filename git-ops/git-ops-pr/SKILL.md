@@ -1,6 +1,6 @@
 ---
 name: git-ops-pr
-description: Draft pull request descriptions from branch changes and repository templates. Internal sub-skill of git-ops.
+description: Draft pull request descriptions from branch changes and repository templates, and open the pull request on request. Internal sub-skill of git-ops.
 ---
 
 # PR Generator
@@ -37,7 +37,18 @@ Generate Pull Request (PR) descriptions based on Git branch diffs and repository
    - Save the draft to `docs/issue-pr/<short-kebab-branch-or-summary>.md` (e.g., `docs/issue-pr/fix-cleanup-orphan-output-dirs.md`).
    - These draft files are strictly local output artifacts and must never be staged or committed to Git.
 
-4. **Output Requirements**:
+4. **Publish** (only when the user asks to submit or open it, such as `发布 pr`, `提交 pr`, `create the pr`):
+   - The branch must be pushed. If it is not, or has newer local commits, ask before pushing.
+   - Check the draft once more for names, local paths, and private details, then run:
+
+     ```bash
+     bash git-ops-pr/scripts/create_pr.sh [--repo owner/repo] [--head owner:branch] [--draft] <base> <title> <body.md>
+     ```
+
+   - For a contribution from a fork, `--repo` is the upstream repository and `--head` is `<fork owner>:<branch>`.
+   - Report the address of the new pull request.
+
+5. **Output Requirements**:
    - Output recommended PR Title (e.g., conventional commit style `fix(scope): ...`).
    - Output draft file path in `docs/issue-pr/`.
    - Output one-click GitHub PR creation URLs:
