@@ -70,7 +70,7 @@ The repository currently includes **10 production-ready skills** across three co
 | Skill | Primary Triggers | Description & Core Value | Key Guardrails & Boundaries |
 | :--- | :--- | :--- | :--- |
 | [`git-commit`](git-commit/SKILL.md) | `commit`, `提交`, `milestone`, `milestone tag`, `中文 commit`, `English commit` | Safely groups and generates conventional commits with interactive language selection (English default, Chinese, or custom), plus milestone Git tagging and release notes. | Blocks on `TODO` and leaked secrets; never pushes standard commits; ignores untracked files; splits by business boundary. |
-| [`git-ops`](git-ops/SKILL.md) | `生成 issue`, `issue commit: #25 fix null pointer`, `提 pr`, `发布 release` | Handles GitHub operations through sub-skills: issue drafts and submission, issue-linked remote pushes, pull request drafts, and releases with downloadable files. | Publishes only when asked; the token stays in the git-ignored `git-ops/.env` and is never displayed; issue pushes leave no local branch. |
+| [`git-ops`](git-ops/SKILL.md) | `生成 issue`, `issue commit: #25 fix null pointer`, `提 pr`, `这个 pr 可以合并吗`, `发布 release` | Handles GitHub operations through sub-skills: issue drafts and submission, issue-linked remote pushes, pull requests, reviews that end in a merge or a rejection, and releases with downloadable files. | Publishes only when asked; the token stays in the git-ignored `git-ops/.env` and is never displayed; issue pushes leave no local branch. |
 
 ### 2. Engineering Standards & Code Styles
 
