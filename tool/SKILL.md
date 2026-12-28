@@ -1,6 +1,6 @@
 ---
 name: tool
-description: 'Provide daily reports, local HTML-to-JPG conversion, project guides, README optimization, prompt management, and third-party software vetting through one tool skill. Trigger on "调用工具" with a capability request (such as "调用工具-日报", "调用工具-HTML转JPG", "调用工具-项目指南", "调用工具-优化README", or "调用工具-归档prompt"), and automatically once per day in any project with prompt records. Also trigger, without "调用工具", before any reply that recommends, installs, or replaces software (apps, CLI tools, extensions, drivers, packages, online services), even as a side suggestion or fallback, or when users say 推荐个软件, 用什么工具, 有没有什么软件, 帮我装, 怎么实现 (when the answer is a tool), recommend a tool, or install this for me. Do not trigger software vetting for software the project already uses or questions that need no new software, prompt archiving more than once per day per project unless explicitly forced, or other capabilities without "调用工具".'
+description: 'Provide daily reports, local HTML-to-JPG conversion, project guides, README optimization, prompt management, and third-party software vetting through one tool skill. Trigger on "调用工具" with a capability request (such as "调用工具-日报", "调用工具-HTML转JPG", "调用工具-项目指南", "调用工具-优化README", or "调用工具-归档prompt"), and automatically once per day in any project with prompt records. Apply README optimization, including research on applicable laws and regulations, whenever asked to write or edit a repository README, even without "调用工具". Also trigger, without "调用工具", before any reply that recommends, installs, or replaces software (apps, CLI tools, extensions, drivers, packages, online services), even as a side suggestion or fallback, or when users say 推荐个软件, 用什么工具, 有没有什么软件, 帮我装, 怎么实现 (when the answer is a tool), recommend a tool, or install this for me. Do not trigger software vetting for software the project already uses or questions that need no new software, prompt archiving more than once per day per project unless explicitly forced, or other capabilities without "调用工具".'
 ---
 
 # Tool
@@ -10,6 +10,8 @@ description: 'Provide daily reports, local HTML-to-JPG conversion, project guide
 Interpret the text after `调用工具` semantically; a hyphen, space, or colon is an optional separator. Use the task context to resolve the intended capability, project, and inputs.
 
 Software vetting does not need `调用工具`: apply it before naming, installing, or replacing any software the user does not already use, including side suggestions and fallbacks.
+
+README optimization also applies without `调用工具` whenever the user asks to write or edit a repository README. For a targeted edit, follow the legal research and verification instructions for the affected content and preserve the rest of the document.
 
 | Capability | Matching words and phrases | Instructions |
 | --- | --- | --- |
