@@ -21,6 +21,7 @@ Directly push Git changes to remote `fix/issue_code` branches linked to GitHub i
      1. **Commit**: `git commit -m "<keyword>: <issue_title_summary>(#<issue_code>)" <file_list>`
         - Strip prefixes (`Bug:`, `Feature:`, etc.) from the title.
         - Valid `<keyword>` verbs: `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved`.
+        - Add the agent trailer described under "Agent Attribution" in the `git-commit` skill.
      2. **Push**: `git push origin HEAD:fix/<issue_code>`
      3. **Reset**: `git reset --soft HEAD~1` (reverts the commit locally while keeping modifications staged, leaving zero local commit history).
 
