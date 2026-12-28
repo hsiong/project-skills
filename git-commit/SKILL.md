@@ -17,7 +17,7 @@ Create focused conventional commits from the repository's Git-known changes, and
     2. Chinese (中文)
     3. Custom input
   - Treat an empty reply or Enter as English. When option 3 is chosen, follow the user's custom language or style instructions.
-- Keep the commit message entirely in the selected language, apart from the conventional commit type.
+- Keep the commit message entirely in the selected language, apart from the conventional commit type and the agent trailer.
 
 ## Scope
 
@@ -61,6 +61,16 @@ Use `git diff --numstat` and `git diff --stat` to estimate each group's changed 
 - Use a conventional type such as `feat`, `fix`, `docs`, `refactor`, `style`, `test`, `chore`, `build`, `ci`, or `perf`.
 - Keep the title concrete and concise. Do not include file names or sequence numbers.
 - When one file contains multiple concrete changes, describe them in the body with hyphen bullets rather than numbered items.
+
+### Agent Attribution
+
+End every commit message created by an agent with one trailer that names the agent, after a blank line:
+
+- Use `Co-Authored-By: <agent and model name> <no-reply address>`, for example `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`. GitHub then lists the agent as a contributor.
+- Name the agent and model actually in use. If the agent has no known public no-reply address, use `Assisted-By: <agent and model name>` instead of inventing one. Never use a personal address.
+- The user stays the commit author. Do not change `user.name` or `user.email`.
+- The trailer stays in English whatever the commit language is.
+- Leave it out when the user or the repository's rules say so. Never rewrite existing commits just to add or remove it.
 
 ## Milestone Tagging
 
