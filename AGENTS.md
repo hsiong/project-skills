@@ -33,3 +33,5 @@
 + skill dir： `agent_skills`
 + Python dependencies must be installed into the current project environment (typically `.venv`). Installation to the global Python environment is forbidden. 
 
+# 文件删除（强制）
++ 禁止使用通配符（如 `*.png`）批量删除文件；批量删除时，必须用 `/绝对路径/「文件名」` 逐个写明要删除的文件
