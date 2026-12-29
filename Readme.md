@@ -97,7 +97,7 @@ The repository currently includes **10 production-ready skills** across three co
 | Daily report | `调用工具-生成今日日报` | [Chinese reports from conversation history and Git changes](tool/references/daily-report.md) |
 | HTML to JPG | `调用工具-HTML转JPG` | [High-quality JPG rendering of local HTML](tool/references/html-to-jpg.md) |
 | Project guide | `调用工具-详细说明本项目所有功能和配置` | [Complete features, configuration, and setup from scratch](tool/references/project-guide.md) |
-| README optimization | `调用工具-优化README` | [Evidence-led English and Chinese READMEs](tool/references/readme-optimizer.md) |
+| README optimization | `调用工具-优化README` | [Evidence-led English and Chinese READMEs](tool/references/readme-optimizer.md), opening with a legal notice when a project could be misused |
 | Software vetting | `推荐个软件` | [Known-issue and fit checks before recommending or installing software](tool/references/software-recommendation.md) |
 
 ---
