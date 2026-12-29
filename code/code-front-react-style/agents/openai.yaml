@@ -1,7 +1,7 @@
 interface:
   display_name: "React代码规范"
   short_description: "按现有项目风格生成最小改动的 React 前端代码规范"
-  default_prompt: "Use $code-front-react-style to generate or revise React frontend code with project-consistent components, hooks, styling, and minimal structural change."
+  default_prompt: "Use $code-front-react-style to generate or revise React frontend code with project-consistent components, hooks, styling, and minimal structural change, or to redesign how pages look when asked."
 
 policy:
   allow_implicit_invocation: true
