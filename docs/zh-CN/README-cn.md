@@ -81,7 +81,7 @@ flowchart TD
 | [`code-backend-java-style`](../../code/code-backend-java-style/SKILL.md) | Java 后端代码生成、补全、修改或评审 | 规范 Spring Boot 架构分层：Controller 使用 `@Operation`，统一 `Result` 封装，DTO 强制分包解耦。 | Controller 只做调度校验，业务全在 Service；严禁 DTO 内部类；禁止危险全量 update 覆写。 |
 | [`code-backend-java-feign-style`](../../code/code-backend-java-feign-style/SKILL.md) | `接一个 Feign 接口`、`补 decoder`、`补 interceptor` | 规范 Java 项目基于 OpenFeign 的外部接口对接，标准化 DTO、编解码器与拦截器链路。 | 最小化链路补齐；严格对齐项目已有 Feign 规范；避免大范围改造上游调用链路。 |
 | [`code-backend-python-style`](../../code/code-backend-python-style/SKILL.md) | Python 代码编写、重构或评审 | 生成符合 PEP 8 与现代 Python 规范的高内聚代码，强调类型注解、结构化日志与最小改动。 | 严格保持最小必要修改原则；避免滥用元编程或过度抽象；优先就近直接返回。 |
-| [`code-front-style`](../../code/code-front-style/SKILL.md) | 前端页面、HTML/CSS/JavaScript、样式、界面交互 | 前端通用基础规范：视觉参考还原、样式、无障碍、表单、动效、性能与验证；仅在设计或打磨任务时加载设计指引。 | 保持既有布局；避免不必要的 CSS 覆盖；严禁无关重构。 |
+| [`code-front-style`](../../code/code-front-style/SKILL.md) | 前端页面、HTML/CSS/JavaScript、样式、界面交互 | 前端通用基础规范：视觉参考还原、样式、无障碍、表单、动效、性能与验证；新建页面、样式重构、改版或打磨时加载设计指引和可运行的效果示例。 | 除非要求重新设计，否则保持既有布局；避免不必要的 CSS 覆盖；严禁无关重构。 |
 | [`code-front-react-style`](../../code/code-front-react-style/SKILL.md) | React 组件、JSX、hooks、signals | 在 `code-front-style` 基础上，补充 React 的组件、hooks、状态与副作用规则。 | 必须同时满足 `code-front-style`；最小 Diff，状态生命周期清晰。 |
 
 ### 3. 研发自动化与媒体工具
