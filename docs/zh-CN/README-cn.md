@@ -97,7 +97,7 @@ flowchart TD
 | 日报 | `调用工具-生成今日日报` | [基于对话历史和 Git 改动生成中文日报](../../tool/references/daily-report.md) |
 | HTML 转 JPG | `调用工具-HTML转JPG` | [将本地 HTML 渲染为高清 JPG](../../tool/references/html-to-jpg.md) |
 | 项目指南 | `调用工具-详细说明本项目所有功能和配置` | [完整说明功能、配置和从零运行步骤](../../tool/references/project-guide.md) |
-| README 优化 | `调用工具-优化README` | [基于真实证据编写中英双语 README](../../tool/references/readme-optimizer.md) |
+| README 优化 | `调用工具-优化README` | [基于真实证据编写中英双语 README](../../tool/references/readme-optimizer.md)，项目可能被滥用时把法律声明放在最前 |
 | 软件推荐把关 | `推荐个软件` | [推荐或安装软件前核查已知故障与适用性](../../tool/references/software-recommendation.md) |
 
 ---
