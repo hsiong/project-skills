@@ -81,16 +81,16 @@ flowchart TD
 | [`code-backend-java-style`](../../code/code-backend-java-style/SKILL.md) | Java 后端代码生成、补全、修改或评审 | 规范 Spring Boot 架构分层：Controller 使用 `@Operation`，统一 `Result` 封装，DTO 强制分包解耦。 | Controller 只做调度校验，业务全在 Service；严禁 DTO 内部类；禁止危险全量 update 覆写。 |
 | [`code-backend-java-feign-style`](../../code/code-backend-java-feign-style/SKILL.md) | `接一个 Feign 接口`、`补 decoder`、`补 interceptor` | 规范 Java 项目基于 OpenFeign 的外部接口对接，标准化 DTO、编解码器与拦截器链路。 | 最小化链路补齐；严格对齐项目已有 Feign 规范；避免大范围改造上游调用链路。 |
 | [`code-backend-python-style`](../../code/code-backend-python-style/SKILL.md) | Python 代码编写、重构或评审 | 生成符合 PEP 8 与现代 Python 规范的高内聚代码，强调类型注解、结构化日志与最小改动。 | 严格保持最小必要修改原则；避免滥用元编程或过度抽象；优先就近直接返回。 |
-| [`code-front-style`](../../code/code-front-style/SKILL.md) | 前端页面、HTML/CSS/JavaScript、样式、界面交互 | 前端通用基础规范：视觉参考还原、样式、无障碍、表单、动效、性能与验证；新建页面、样式重构、改版或打磨时加载设计指引和可运行的效果示例。 | 除非要求重新设计，否则保持既有布局；避免不必要的 CSS 覆盖；严禁无关重构。 |
+| [`code-front-style`](../../code/code-front-style/SKILL.md) | 前端页面、HTML/CSS/JavaScript、样式、界面交互 | 前端通用基础规范：视觉参考还原、样式、无障碍、表单、动效、性能与验证；新建页面、样式重构、改版或打磨时加载设计指引，并用截图工具走完流程、查看真实画面。 | 除非要求重新设计，否则保持既有布局；避免不必要的 CSS 覆盖；严禁无关重构。 |
 | [`code-front-react-style`](../../code/code-front-react-style/SKILL.md) | React 组件、JSX、hooks、signals | 在 `code-front-style` 基础上，补充 React 的组件、hooks、状态与副作用规则。 | 必须同时满足 `code-front-style`；最小 Diff，状态生命周期清晰。 |
 
 ### 3. 研发自动化与媒体工具
 
 | 技能名称 | 核心唤醒词 / 触发场景 | 核心功能与价值 | 关键安全卡点与边界约束 |
 | :--- | :--- | :--- | :--- |
-| [`tool`](../../tool/SKILL.md) | `调用工具-日报`、`调用工具-HTML转JPG`、`调用工具-项目指南`、`调用工具-优化README`、`调用工具-归档prompt`；软件推荐把关另由 `推荐个软件`、`用什么工具`、`帮我装` 及任何会提到新软件的回答触发 | 一个工具 skill，根据具体需求选择内置能力。 | 按需读取对应能力说明，保护 Token 上下文，执行静默磁盘提示词记录与自动归档；不推荐有对应未修复问题的软件。 |
+| [`tool`](../../tool/SKILL.md) | `调用工具-日报`、`调用工具-HTML转JPG`、`调用工具-项目指南`、`调用工具-优化README`、`调用工具-归档prompt`；软件推荐把关另由 `推荐个软件`、`用什么工具`、`帮我装` 及任何会提到新软件的回答触发；经验同步另由 `经验同步到skill` 触发 | 一个工具 skill，根据具体需求选择内置能力。 | 按需读取对应能力说明，保护 Token 上下文，执行静默磁盘提示词记录与自动归档；不推荐有对应未修复问题的软件。 |
 
-先由“调用工具”唤醒 `tool`，再根据后续需求选择能力；连字符、空格或冒号均可分隔。软件推荐把关例外：推荐或安装新软件前会自动执行。
+先由“调用工具”唤醒 `tool`，再根据后续需求选择能力；连字符、空格或冒号均可分隔。有两个例外：推荐或安装新软件前会自动执行软件推荐把关；要求把经验同步到 skill 时会直接执行经验同步。
 
 | 内置能力 | 调用示例 | 能力说明 |
 | :--- | :--- | :--- |
@@ -99,6 +99,7 @@ flowchart TD
 | 项目指南 | `调用工具-详细说明本项目所有功能和配置` | [完整说明功能、配置和从零运行步骤](../../tool/references/project-guide.md) |
 | README 优化 | `调用工具-优化README` | [基于真实证据编写中英双语 README](../../tool/references/readme-optimizer.md)，项目可能被滥用时把法律声明放在最前 |
 | 软件推荐把关 | `推荐个软件` | [推荐或安装软件前核查已知故障与适用性](../../tool/references/software-recommendation.md) |
+| 经验同步 | `把以上经验同步到 skill` | [把您说过的话和思路的转变提炼成通用指导，不带项目细节](../../tool/references/skill-sync.md) |
 
 ---
 
