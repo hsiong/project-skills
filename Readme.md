@@ -81,16 +81,16 @@ The repository currently includes **10 production-ready skills** across three co
 | [`code-backend-java-style`](code/code-backend-java-style/SKILL.md) | Java backend generation, completion, review | Enforces Spring Boot layering: Controller `@Operation`, unified `Result`, DTO validations, JavaDoc. | Controller only routes; business logic lives in Service; DTOs separated without inner classes; no partial entity updates. |
 | [`code-backend-java-feign-style`](code/code-backend-java-feign-style/SKILL.md) | `接一个 Feign 接口`, `补 decoder`, `补 interceptor` | Standardizes declarative HTTP clients using OpenFeign with matched DTOs, decoders, and error handling. | Minimal integration diff; follows existing project Feign conventions without rewriting upstream clients. |
 | [`code-backend-python-style`](code/code-backend-python-style/SKILL.md) | Python code creation, refactoring, review | Generates idiomatic Python code with type hints, structured logging, and clean modular boundaries. | Produces minimal necessary changes; avoids unnecessary abstractions and framework bloat. |
-| [`code-front-style`](code/code-front-style/SKILL.md) | Frontend pages, HTML/CSS/JavaScript, styling, UI interactions | Shared frontend foundations: visual reference fidelity, styling, accessibility, forms, motion, performance, verification; design guidance and a runnable effects example for new pages, restyling, redesigns, or polish. | Preserves existing layout unless a redesign is requested; avoids unnecessary CSS overrides; forbids unrelated refactoring. |
+| [`code-front-style`](code/code-front-style/SKILL.md) | Frontend pages, HTML/CSS/JavaScript, styling, UI interactions | Shared frontend foundations: visual reference fidelity, styling, accessibility, forms, motion, performance, verification; design guidance and a screenshot tool that walks through a page for new pages, restyling, redesigns, or polish. | Preserves existing layout unless a redesign is requested; avoids unnecessary CSS overrides; forbids unrelated refactoring. |
 | [`code-front-react-style`](code/code-front-react-style/SKILL.md) | React components, JSX, hooks, signals | Adds React rules for components, hooks, state, and side effects on top of `code-front-style`. | Must satisfy `code-front-style`; minimal diffs with clear state lifecycles. |
 
 ### 3. Developer Tooling & Media Automation
 
 | Skill | Primary Triggers | Description & Core Value | Key Guardrails & Boundaries |
 | :--- | :--- | :--- | :--- |
-| [`tool`](tool/SKILL.md) | `调用工具-日报`, `调用工具-HTML转JPG`, `调用工具-项目指南`, `调用工具-优化README`, `调用工具-归档prompt`; software vetting also on `推荐个软件`, `用什么工具`, `帮我装`, or any reply that names a new tool | One tool skill that selects among built-in capabilities based on the request. | Loads capability instructions on demand, preserves token context, and enforces silent on-disk prompt recording; rejects software with unfixed bugs matching the user's scenario. |
+| [`tool`](tool/SKILL.md) | `调用工具-日报`, `调用工具-HTML转JPG`, `调用工具-项目指南`, `调用工具-优化README`, `调用工具-归档prompt`; software vetting also on `推荐个软件`, `用什么工具`, `帮我装`, or any reply that names a new tool; skill sync also on `经验同步到skill` | One tool skill that selects among built-in capabilities based on the request. | Loads capability instructions on demand, preserves token context, and enforces silent on-disk prompt recording; rejects software with unfixed bugs matching the user's scenario. |
 
-`调用工具` activates `tool`; the following request selects the capability. A hyphen, space, or colon may separate them. Software vetting is the exception: it runs automatically before any new software is recommended or installed.
+`调用工具` activates `tool`; the following request selects the capability. A hyphen, space, or colon may separate them. Two exceptions: software vetting runs automatically before any new software is recommended or installed, and skill sync runs when you ask to carry experience into a skill.
 
 | Built-in capability | Invocation example | Instructions |
 | :--- | :--- | :--- |
@@ -99,6 +99,7 @@ The repository currently includes **10 production-ready skills** across three co
 | Project guide | `调用工具-详细说明本项目所有功能和配置` | [Complete features, configuration, and setup from scratch](tool/references/project-guide.md) |
 | README optimization | `调用工具-优化README` | [Evidence-led English and Chinese READMEs](tool/references/readme-optimizer.md), opening with a legal notice when a project could be misused |
 | Software vetting | `推荐个软件` | [Known-issue and fit checks before recommending or installing software](tool/references/software-recommendation.md) |
+| Skill sync | `把以上经验同步到 skill` | [Distills what you said and how the thinking changed into reusable guidance, without project details](tool/references/skill-sync.md) |
 
 ---
 
