@@ -50,10 +50,10 @@ Do not stage anything until all gates pass. Stage only the approved Git-known pa
 
 Use `git diff --numstat` and `git diff --stat` to estimate each group's changed lines.
 
-- For files other than Java and Python source, commit each distinct file path separately.
+- For files other than Java and Python source, commit each distinct file path separately. If the required file-by-file split would break the front end between commits, commit the smallest set of inseparable front-end changes together.
 - Java and Python files may share a commit only when they implement one narrowly defined business change, such as one external API integration or one table's CRUD flow, including its controller, service, client, DTO, test, and documentation.
 - Split multiple integrations, multiple tables, different modules, or scopes joined by `/`, `and`, `和`, `及`, `以及`, `并`, or `等`.
-- When uncertain, prefer the smaller independent group. If safe separation is impossible, stop and explain why.
+- When uncertain, prefer the smaller independent group. If safe separation is impossible within these rules, stop and explain why.
 - Commit multiple groups from largest to smallest by total additions and deletions.
 
 ## Commit Messages
