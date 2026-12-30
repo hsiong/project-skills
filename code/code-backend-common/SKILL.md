@@ -79,7 +79,7 @@ update_at TIMESTAMP(6) DEFAULT CURRENT_TIMESTAMP,
 - 读取 `.gitignore`。禁止读取或提交以下内容：
   - `*/.mvn/*`
   - `*/.idea/*`
-  - 除了 `.env.example` 外的 `config/.env.*`
+  - `config/.env.*`
   - `.gitignore` 中提到的内容
 - 如果变更的代码中存在 `todo`，必须提醒用户(哪个文件：哪行代码)，并终止后续提交
 - 项目内路径以项目根目录解析，不依赖 agent 或启动命令的当前工作目录；外部路径从配置读取
