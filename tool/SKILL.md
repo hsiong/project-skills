@@ -1,6 +1,6 @@
 ---
 name: tool
-description: 'Provide daily reports, local HTML-to-JPG conversion, project guides, README optimization, prompt management, and third-party software vetting through one tool skill. Trigger on "调用工具" with a capability request (such as "调用工具-日报", "调用工具-HTML转JPG", "调用工具-项目指南", "调用工具-优化README", or "调用工具-归档prompt"), and automatically once per day in any project with prompt records. Apply README optimization, including research on applicable laws and regulations, whenever asked to write or edit a repository README, even without "调用工具". Also trigger, without "调用工具", before any reply that recommends, installs, or replaces software (apps, CLI tools, extensions, drivers, packages, online services), even as a side suggestion or fallback, or when users say 推荐个软件, 用什么工具, 有没有什么软件, 帮我装, 怎么实现 (when the answer is a tool), recommend a tool, or install this for me. Do not trigger software vetting for software the project already uses or questions that need no new software, prompt archiving more than once per day per project unless explicitly forced, or other capabilities without "调用工具".'
+description: 'Daily reports, local HTML-to-JPG conversion, project guides, README writing, prompt archiving, software vetting, and syncing lessons into skills. Trigger on "调用工具" plus a request, such as "调用工具-日报" or "调用工具-HTML转JPG", and once per day in any project with prompt records. Also trigger without "调用工具" (1) whenever a repository README is written or edited; (2) before any reply that recommends, installs, or replaces software, apps, extensions, packages, or online services, even as a side suggestion, or when users say 推荐个软件, 用什么工具, 有没有什么软件, 帮我装, recommend a tool; (3) when users want experience carried into a skill, such as 经验同步到skill, 把以上经验同步到, 根据以上经验更新skill, 把经验落地, sync these lessons into the skill. Do not trigger software vetting for software already in use, prompt archiving more than once per day per project unless forced, or other capabilities without "调用工具".'
 ---
 
 # Tool
@@ -13,6 +13,8 @@ Software vetting does not need `调用工具`: apply it before naming, installin
 
 README optimization also applies without `调用工具` whenever the user asks to write or edit a repository README. For a targeted edit, follow the legal research and verification instructions for the affected content and preserve the rest of the document.
 
+Skill sync also applies without `调用工具` whenever the user asks to carry the experience of a conversation into a skill.
+
 | Capability | Matching words and phrases | Instructions |
 | --- | --- | --- |
 | Daily report | 日报, 今日日报, 今日行为, 根据今天的问题和改动写日报, daily report | [daily-report.md](references/daily-report.md) |
@@ -21,10 +23,11 @@ README optimization also applies without `调用工具` whenever the user asks t
 | README optimization | 优化README, 重写README, 添加中文README, rewrite the README, add a Chinese README | [readme-optimizer.md](references/readme-optimizer.md) |
 | Prompt recording & archiving | 归档prompt, prompt归档, 保存prompt, 记录prompt, archive prompt, record prompt, or auto once per day | [prompt-archiver.md](references/prompt-archiver.md) |
 | Software vetting | 推荐个软件, 用什么工具, 有没有什么软件, 帮我装, recommend a tool, install this for me, or auto before naming new software | [software-recommendation.md](references/software-recommendation.md) |
+| Skill sync | 经验同步到skill, 把以上经验同步到, 根据以上经验更新skill, 把经验落地到skill, sync these lessons into the skill | [skill-sync.md](references/skill-sync.md) |
 
 Read only the selected capability's instructions and the supporting references needed for that task, then execute them. These are internal capabilities of this skill, not separately invoked skills.
 
-Choose the project guide for comprehensive feature, configuration, and startup explanations; choose README optimization when the requested deliverable is a repository README. If multiple capabilities are explicitly requested, perform them in dependency order. If no capability can be identified, briefly list the six choices and ask which one is needed; do not run all of them by default.
+Choose the project guide for comprehensive feature, configuration, and startup explanations; choose README optimization when the requested deliverable is a repository README. If multiple capabilities are explicitly requested, perform them in dependency order. If no capability can be identified, briefly list the seven choices and ask which one is needed; do not run all of them by default.
 
 ## Shared execution rules
 
