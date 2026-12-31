@@ -69,8 +69,8 @@ The repository currently includes **10 production-ready skills** across three co
 
 | Skill | Primary Triggers | Description & Core Value | Key Guardrails & Boundaries |
 | :--- | :--- | :--- | :--- |
-| [`git-commit`](git-commit/SKILL.md) | `commit`, `提交`, `milestone`, `milestone tag`, `中文 commit`, `English commit` | Safely groups and generates conventional commits with interactive language selection (English default, Chinese, or custom), plus milestone Git tagging and release notes. | Blocks on `TODO` and leaked secrets; never pushes standard commits; ignores untracked files; splits by business boundary. |
-| [`git-ops`](git-ops/SKILL.md) | `生成 issue`, `issue commit: #25 fix null pointer`, `提 pr`, `这个 pr 可以合并吗`, `发布 release` | Handles GitHub operations through sub-skills: issue drafts and submission, issue-linked remote pushes, pull requests, reviews that end in a merge or a rejection, and releases with downloadable files. | Publishes only when asked; the token stays in the git-ignored `git-ops/.env` and is never displayed; issue pushes leave no local branch. |
+| [`git-commit`](git-commit/SKILL.md) | `commit`, `提交`, `milestone`, `milestone tag`, `中文 commit`, `English commit` | Safely groups and generates conventional commits with interactive language selection (English default, Chinese, or custom), plus milestone Git tagging and release notes. | Keeps commits and milestone tags local. Blocks on `TODO` and leaked secrets, ignores untracked files, and splits by business boundary. |
+| [`git-ops`](git-ops/SKILL.md) | `生成 issue`, `issue commit: #25 fix null pointer`, `提 pr`, `这个 pr 可以合并吗`, `发布 release` | Handles GitHub operations through sub-skills: issue drafts and submission, issue-linked remote pushes, pull requests, reviews that end in a merge or a rejection, and releases with downloadable files. | Pushes and publishes only with explicit authorization. The token stays in the git-ignored `git-ops/.env` and never appears in output. Issue pushes leave no local branch. |
 
 ### 2. Engineering Standards & Code Styles
 
@@ -119,13 +119,13 @@ Agent:
 3. Staging and committing in discrete business groups:
    - Commit 1 (feat): feat(order): add batch query endpoint for active orders
    - Commit 2 (docs): docs(api): document batch query request parameters
-4. Summary: 2 commits created, 0 unreviewed files pushed.
+4. Summary: 2 local commits created.
 ```
 
 ### Example 2: Zero-Local-Branch Issue Delivery (`git-ops`)
 
 ```text
-User: "issue commit: #42 fix order calculation precision bug"
+User: "Commit the order calculation precision fix for #42 and push it to the issue branch."
 Agent:
 1. Parsed Issue: #42 ("fix order calculation precision bug")
 2. Mapped changed files: src/main/java/com/demo/service/CalculatorService.java
