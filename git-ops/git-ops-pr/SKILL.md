@@ -38,7 +38,7 @@ Generate Pull Request (PR) descriptions based on Git branch diffs and repository
    - These draft files are strictly local output artifacts and must never be staged or committed to Git.
 
 4. **Publish** (only when the user asks to submit or open it, such as `发布 pr`, `提交 pr`, `create the pr`):
-   - The branch must be pushed. If it is not, or has newer local commits, ask before pushing.
+   - The remote head must include the intended commits. If it needs a push, follow the shared push authorization rules. If authorization is missing, keep the draft and report that opening it requires the branch to be pushed.
    - Check the draft once more for names, local paths, and private details, then run:
 
      ```bash
