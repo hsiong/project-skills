@@ -1,5 +1,5 @@
 // Walks through a page in Chrome and saves what it really looks like, so design work is judged by eye.
-// Usage: node capture.mjs --url <address or file> --steps <steps.json> --out <folder> [--only desktop,laptop,phone]
+// Usage: node capture.mjs --url <address or file> --steps <steps.json> --out <folder> [--only desktop,laptop,phone] [--weak true]
 // Needs Node 18+ and Google Chrome, no packages. Set CHROME_PATH when Chrome is installed elsewhere.
 //
 // steps.json: { "mocks": [{ "url": "/api/save", "status": 200, "json": {} }], "steps": [ ... ] }
@@ -9,6 +9,12 @@
 //   fill: ["selector", "text"]  key: "Escape", times: 3
 //   eval: "js"                  wait: ms                    expect: "js that must be true"
 //   frames: 6, every: 120       a burst of pictures of a motion; one picture when left out
+//
+// --weak true imitates an old office computer: no graphics card and a slow processor. It measures how smoothly
+// each step moves and reports the ones that stutter. The graphics part is only an estimate, not a real old computer.
+//
+// Without --weak it reports restingLoadPercent: the processor time the page takes when nobody touches it after the
+// last step, where 100 is one full core. A page that keeps computers busy while idle needs lighter drawing.
 //
 // The page gets a synthetic microphone and camera, so no permission prompt appears and nobody is recorded.
 // Requests that could change data (anything but GET and HEAD) are blocked unless a mock answers them.
@@ -43,7 +49,9 @@ const CHROME = process.env.CHROME_PATH || {
 	darwin: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 	win32: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
 }[process.platform] || "google-chrome";
-const ANSWER_MS = 10000;
+const WEAK = args.weak === "true";
+const SMOOTH_FPS = 30;
+const ANSWER_MS = WEAK ? 30000 : 10000;
 const sleep = ms => new Promise(done => setTimeout(done, ms));
 
 // Talks to Chrome through a pipe, so no debugging port is opened.
@@ -51,7 +59,8 @@ function launch() {
 	const profile = mkdtempSync(join(tmpdir(), "capture-"));
 	const chrome = spawn(CHROME, [
 		"--headless=new", "--remote-debugging-pipe", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--mute-audio",
-		"--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "about:blank",
+		"--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream",
+		...(WEAK ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-gpu-rasterization"] : []), "about:blank",
 	], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
 	const pending = new Map();
 	const listeners = [];
@@ -209,6 +218,22 @@ async function act(page, view, step) {
 	if (step.eval) await evaluate(step.eval);
 }
 
+// Frames per second and the longest standstill over the next moment.
+const measure = (page, ms = 1200) => page.evaluate(`new Promise(done => {
+	let frames = 0, longest = 0, last = performance.now(); const from = last;
+	const tick = now => { frames++; longest = Math.max(longest, now - last); last = now; if (now - from < ${ms}) requestAnimationFrame(tick); else done({ fps: Math.round(frames * 1000 / (now - from)), longestMs: Math.round(longest) }); };
+	requestAnimationFrame(tick);
+})`);
+
+// Processor time of every Chrome process while the page is left alone.
+async function restingLoad(browser, ms = 3000) {
+	const total = async () => (await browser.send("SystemInfo.getProcessInfo")).processInfo.reduce((sum, process) => sum + process.cpuTime, 0);
+	await sleep(2000);
+	const before = await total(), from = Date.now();
+	await sleep(ms);
+	return Math.round((await total() - before) * 100000 / (Date.now() - from));
+}
+
 // Puts every picture of one screen size on a single sheet, which is quicker to look through.
 async function makeSheet(browser, view, shots) {
 	const { targetId } = await browser.send("Target.createTarget", { url: "about:blank" });
@@ -232,6 +257,8 @@ async function walk(name) {
 	try {
 		const page = await openPage(browser, view);
 		report.problems = page.problems;
+		if (WEAK) await page.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+		if (WEAK) report.motion = {};
 		await page.load("Page.navigate", { url });
 		await sleep(400);
 		const shots = [];
@@ -242,9 +269,13 @@ async function walk(name) {
 			} catch (error) {
 				report.problems.push(`${label}: ${error.message}`);
 			}
+			if (WEAK) {
+				const motion = report.motion[label] = await measure(page);
+				if (motion.fps < SMOOTH_FPS) report.problems.push(`${label}: stutters on a weak computer, ${motion.fps} frames per second, longest standstill ${motion.longestMs} ms`);
+			}
 			await sleep(step.wait ?? 0);
 			const startedAt = Date.now();
-			for (let frame = 0; frame < (step.frames || 1); frame++) {
+			for (let frame = 0; frame < (WEAK ? 1 : step.frames || 1); frame++) {
 				await sleep(Math.max(0, startedAt + frame * (step.every || 120) - Date.now()));
 				const at = Date.now() - startedAt;
 				shots.push({ file: `${label}${step.frames ? `-${String(at).padStart(4, "0")}ms` : ""}.jpg`, data: await page.shoot() });
@@ -253,7 +284,8 @@ async function walk(name) {
 			const extra = await page.evaluate("document.documentElement.scrollWidth - innerWidth");
 			if (extra > 0) report.problems.push(`${label}: ${extra}px wider than the screen`);
 		}
-		report.framesPerSecond = await page.evaluate("new Promise(done => { let n = 0; const from = performance.now(); const tick = now => { n++; if (now - from < 1000) requestAnimationFrame(tick); else done(Math.round(n * 1000 / (now - from))); }; requestAnimationFrame(tick); })");
+		if (!WEAK) report.restingLoadPercent = await restingLoad(browser);
+		report.framesPerSecond = (await measure(page, 1000)).fps;
 		const folder = join(outDir, name);
 		mkdirSync(folder, { recursive: true });
 		shots.forEach(shot => writeFileSync(join(folder, shot.file), Buffer.from(shot.data, "base64")));
