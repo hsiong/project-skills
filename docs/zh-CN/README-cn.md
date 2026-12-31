@@ -69,8 +69,8 @@ flowchart TD
 
 | 技能名称 | 核心唤醒词 / 触发场景 | 核心功能与价值 | 关键安全卡点与边界约束 |
 | :--- | :--- | :--- | :--- |
-| [`git-commit`](../../git-commit/SKILL.md) | `commit`、`提交`、`milestone`、`milestone tag`、`中文 commit`、`English commit` | 自动识别当前 Git 改动，支持交互式选择提交语言（默认英文/可选中文/自定义），按业务内聚度安全拆分生成常规提交信息，并支持打 milestone 标签与生成 Release Notes。 | 拦截 `TODO` 与敏感信息；常规提交不直接 push；忽略未跟踪文件；严禁全量盲目暂存。 |
-| [`git-ops`](../../git-ops/SKILL.md) | `生成 issue`、`issue commit: #25 修复空指针`、`提 pr`、`这个 pr 可以合并吗`、`发布 release` | 通过子 skill 处理 GitHub 操作：起草和提交 Issue、按 Issue 推送远程分支、起草和发布 PR、审阅后合并或拒绝 PR、发布带下载文件的 Release。 | 只有明确要求才会公开发布；Token 只放在不进 Git 的 `git-ops/.env`，从不显示；按 Issue 推送时本地不留分支。 |
+| [`git-commit`](../../git-commit/SKILL.md) | `commit`、`提交`、`milestone`、`milestone tag`、`中文 commit`、`English commit` | 自动识别当前 Git 改动，支持交互式选择提交语言（默认英文/可选中文/自定义），按业务内聚度安全拆分生成常规提交信息，并支持打 milestone 标签与生成 Release Notes。 | 提交和 milestone 标签保留在本地。拦截 `TODO` 与敏感信息，忽略未跟踪文件，按业务内聚度拆分提交。 |
+| [`git-ops`](../../git-ops/SKILL.md) | `生成 issue`、`issue commit: #25 修复空指针`、`提 pr`、`这个 pr 可以合并吗`、`发布 release` | 通过子 skill 处理 GitHub 操作：起草和提交 Issue、按 Issue 推送远程分支、起草和发布 PR、审阅后合并或拒绝 PR、发布带下载文件的 Release。 | 只有明确授权才会推送或发布。Token 保存在 Git 忽略的 `git-ops/.env` 中，禁止输出。按 Issue 推送时本地不留分支。 |
 
 ### 2. 软件工程规范与代码风格
 
@@ -119,13 +119,13 @@ Agent:
 3. 按照业务内聚度分批创建 Conventional Commits:
    - Commit 1 (feat): feat(order): add batch query endpoint for active orders
    - Commit 2 (docs): docs(api): document batch query request parameters
-4. 执行结果: 成功创建 2 次独立提交，0 未经审查的文件被误提。
+4. 执行结果：创建了 2 个本地提交。
 ```
 
 ### 示例 2：零本地分支 Issue 直推 (`git-ops`)
 
 ```text
-用户: "issue commit: #42 修复订单计算精度丢失问题"
+用户：「提交 #42 的订单计算精度修复，并推送到对应的 issue 分支。」
 Agent:
 1. 解析 Issue 信息: #42 ("修复订单计算精度丢失问题")
 2. 映射关联修改文件: src/main/java/com/demo/service/CalculatorService.java
