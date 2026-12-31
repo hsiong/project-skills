@@ -1,11 +1,11 @@
 ---
 name: git-ops-issue-commit
-description: Push Git changes directly to issue-linked remote branches without keeping local branches or commits. Internal sub-skill of git-ops.
+description: Prepare issue-linked commits and push to issue branches when explicitly authorized. Internal sub-skill of git-ops.
 ---
 
 # Issue Commit
 
-Directly push Git changes to remote `fix/issue_code` branches linked to GitHub issues, without creating or retaining local branches or commits.
+Use `git-commit` for a local issue-linked commit. Run the direct push workflow below only when the user explicitly authorizes pushing to the issue branch.
 
 ## Workflow
 
