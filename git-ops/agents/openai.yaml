@@ -1,7 +1,7 @@
 interface:
   display_name: "Git Ops"
-  short_description: "Manage GitHub issues, issue-linked pushes, pull requests, reviews and merges, and releases"
-  default_prompt: "Use $git-ops to handle a GitHub operation: draft or submit issues, push to an issue-linked branch, draft or open a pull request, review and merge or reject one, or publish a release."
+  short_description: "Manage GitHub repositories, issues, pull requests, and releases"
+  default_prompt: "Use $git-ops to create a repository, push a branch or tag when explicitly requested, manage issues and pull requests, or publish a release."
 
 policy:
   allow_implicit_invocation: true
