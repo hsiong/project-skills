@@ -28,4 +28,4 @@ Read only the selected capability's instructions and supporting rules needed for
 - **Environment Templates**: Use `.env-example` as the filename for version-controlled `.env` templates. Update all active references when renaming a template and keep the ignore rules for runtime `.env` and `.env.*` files.
 - **English Comments**: All newly generated and modified code comments must default to English, explaining business intent rather than restating code literally.
 - **Common Backend Standards**: All backend generation must satisfy the baseline constraints in [code-backend-common/SKILL.md](code-backend-common/SKILL.md).
-- **Common Frontend Standards**: All frontend generation, including React, must satisfy the baseline constraints in [code-front-style/SKILL.md](code-front-style/SKILL.md).
+- **Common Frontend Standards**: All frontend generation, including React, must satisfy the baseline constraints in [code-front-style/SKILL.md](code-front-style/SKILL.md). For a visual redesign or a new page, design freely first and apply those constraints only as a final check that must not weaken the look or the motion.
